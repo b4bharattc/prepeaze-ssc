@@ -17,9 +17,9 @@
   async function enter() {
     // sw.js answers the reload with the app itself; one retry only, so a broken worker cannot loop
     await navigator.serviceWorker.ready;
-    const tries = Number(sessionStorage.getItem("lock-tries") || 0);
-    if (tries > 2) { sessionStorage.removeItem("lock-tries"); show("The app did not open. Close this tab and open the page again.", false); return; }
-    sessionStorage.setItem("lock-tries", tries + 1);
+    const tries = Number(sessionStorage.getItem("lock-tries " + location.pathname) || 0);
+    if (tries > 2) { sessionStorage.removeItem("lock-tries " + location.pathname); show("The app did not open. Close this tab and open the page again.", false); return; }
+    sessionStorage.setItem("lock-tries " + location.pathname, tries + 1);
     location.reload();
   }
   try {
@@ -41,7 +41,7 @@
         const raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(lock.iv) }, wrap, unb64(lock.key));
         const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
         await store("readwrite", s => s.put(key, name));
-        sessionStorage.removeItem("lock-tries");
+        sessionStorage.removeItem("lock-tries " + location.pathname);
         await enter();
       } catch (err) {
         button.disabled = false;
