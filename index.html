@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>PrepEaze</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+main { max-width: 22rem; margin: 14vh auto 0; padding: 1.5rem; }
+h1 { font-size: 1.5rem; margin: 0 0 .5rem; }
+p { color: #475569; margin: 0; }
+label { display: block; margin: 1.25rem 0 .35rem; font-weight: 600; }
+input, button { width: 100%; box-sizing: border-box; font: inherit; padding: .75rem .9rem; border-radius: 12px; border: 1px solid #cbd5e1; }
+button { margin-top: .9rem; background: #4f46e5; border-color: #4f46e5; color: #fff; font-weight: 700; }
+button:disabled { opacity: .6; }
+#bad { color: #be123c; min-height: 1.5em; margin-top: .6rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>PrepEaze</h1>
+<p id="say">Loading&hellip;</p>
+<form id="unlock" hidden>
+<label for="pw">Password</label>
+<input id="pw" type="password" autocomplete="current-password" required>
+<button>Open</button>
+<p id="bad" role="alert"></p>
+</form>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<script src="lock.js"></script>
+</body>
+</html>
