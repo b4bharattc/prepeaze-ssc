@@ -41,6 +41,8 @@ async function serve(request) {
   if (!(await getKey())) return fetch(request);
   let path = decodeURIComponent(url.href.slice(ROOT.length)) || 'index.html';
   if (path.endsWith('/')) path += 'index.html';
+  // a chapter is handed only to the reader page, never as a page of its own that could be saved
+  if (/^course\/.*\.html$/.test(path) && !request.headers.get('x-reader')) return request.mode === 'navigate' ? Response.redirect(`${ROOT}read.html?p=${encodeURIComponent(path)}`, 302) : new Response('', { status: 403 });
   const files = await getList(path === 'index.html');
   const name = files && files[path];
   if (!name) return fetch(request);
