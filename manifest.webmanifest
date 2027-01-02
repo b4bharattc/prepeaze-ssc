@@ -1,7 +1,7 @@
 {
  "name": "PrepEaze: SSC CGL and CHSL preparation",
  "short_name": "PrepEaze SSC",
- "description": "Practice questions written by PrepEaze, with solutions, and mock tests in the official 2026 pattern of SSC CGL and CHSL with section timers. These are not past SSC questions. Also here, and marked as such: official aptitude questions of the UPSC Civil Services Preliminary Examination, with UPSC's answers.",
+ "description": "Practice questions written by PrepEaze, with solutions, and mock tests in the official 2026 pattern of SSC CGL and CHSL with section timers. These are not past SSC questions. Also here, apart from them under Other examinations on the first page: official questions of the UPSC Civil Services Preliminary Examination, with UPSC's answers.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
